@@ -28,7 +28,6 @@ int main() {
         {6, "Emerging Leaders Award", "United States", 5.0, 10000}
     };
 
-    // Sorting by funding (highest to lowest)
     sort(scholarships.begin(), scholarships.end(), compareFunding);
 
     cout << "Scholarships Sorted by Funding:\n\n";
