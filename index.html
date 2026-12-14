@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Your Opportunity | Global Scholarship Recommendation System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-backdrop" aria-hidden="true"></div>
+
+  <header class="hero">
+    <nav class="navbar">
+      <div class="brand">
+        <span class="brand-icon">🎓✨</span>
+        <span>Find Your Opportunity</span>
+      </div>
+      <div class="nav-meta">
+        <span class="nav-pill">10 Countries · 20 Scholarships</span>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <p class="eyebrow">FIND YOUR GLOBAL OPPORTUNITY</p>
+      <h1>Find scholarships that<br><span>match your academic profile.</span></h1>
+      <p class="hero-lead">
+        Enter your GPA (out of 5.0), CGPA (out of 4.0), target degree program, and preferred destination across 10 leading study-abroad countries.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-chip"><strong>10</strong> Study Destinations</div>
+        <div class="stat-chip"><strong>20</strong> Top Scholarships</div>
+        <div class="stat-chip"><strong>GPA &amp; CGPA</strong> Dual Scale Support</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" aria-labelledby="profileHeading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR PROFILE</p>
+          <h2 id="profileHeading">Student Information</h2>
+        </div>
+        <span class="step">01 / PROFILE</span>
+      </div>
+
+      <form id="profileForm" novalidate>
+        <div class="form-grid">
+          <label>
+            Full Name
+            <input id="studentName" type="text" placeholder="Enter your full name">
+          </label>
+
+          <label>
+            Program Applying For
+            <select id="program">
+              <option value="Any">Any Program (Bachelor's / Master's / PhD)</option>
+              <option value="Bachelor's">Bachelor's (Undergraduate)</option>
+              <option value="Master's">Master's (Graduate)</option>
+              <option value="PhD">PhD (Doctoral)</option>
+            </select>
+          </label>
+
+          <label>
+            GPA (out of 5.0)
+            <span class="field-hint">School / SSC / HSC scale (leave blank if N/A)</span>
+            <input id="gpa" type="number" min="0" max="5" step="0.01" value="4.50" placeholder="e.g. 4.50">
+          </label>
+
+          <label>
+            CGPA (out of 4.0)
+            <span class="field-hint">University scale (leave blank if N/A)</span>
+            <input id="cgpa" type="number" min="0" max="4" step="0.01" value="3.50" placeholder="e.g. 3.50">
+          </label>
+
+          <label>
+            Preferred Country
+            <select id="country">
+              <option value="Any">Any Country (All 10 Countries)</option>
+              <option value="USA">🇺🇸 USA</option>
+              <option value="UK">🇬🇧 UK</option>
+              <option value="Canada">🇨🇦 Canada</option>
+              <option value="Germany">🇩🇪 Germany</option>
+              <option value="Denmark">🇩🇰 Denmark</option>
+              <option value="Finland">🇫🇮 Finland</option>
+              <option value="Italy">🇮🇹 Italy</option>
+              <option value="Hungary">🇭🇺 Hungary</option>
+              <option value="France">🇫🇷 France</option>
+              <option value="Japan">🇯🇵 Japan</option>
+            </select>
+          </label>
+
+          <label>
+            Preferred Subject
+            <select id="subject">
+              <option value="Any">Any Subject / Field</option>
+              <option value="Computer Science & IT">Computer Science &amp; IT</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Business & Economics">Business &amp; Economics</option>
+              <option value="Natural Sciences">Natural Sciences</option>
+              <option value="Social Sciences & Humanities">Social Sciences &amp; Humanities</option>
+              <option value="Health & Life Sciences">Health &amp; Life Sciences</option>
+            </select>
+          </label>
+
+          <label>
+            IELTS Score (0 – 9)
+            <span class="field-hint">Enter 0 if not yet taken / MOI waived</span>
+            <input id="ielts" type="number" min="0" max="9" step="0.5" value="6.5">
+          </label>
+
+          <label>
+            Annual Self-Funding Budget (USD)
+            <span class="field-hint">Amount you can cover if partial funding</span>
+            <input id="budget" type="number" min="0" step="100" value="5000" required>
+          </label>
+        </div>
+
+        <p id="formError" class="form-error" role="alert" hidden></p>
+
+        <div class="form-actions">
+          <button class="primary" type="submit">Find Matching Scholarships <span>→</span></button>
+          <button class="secondary" type="button" id="showAllBtn">Browse All 20 Scholarships</button>
+          <button class="ghost" type="button" id="resetBtn">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results-section" aria-labelledby="resultsHeading">
+      <div class="section-heading results-heading">
+        <div>
+          <p class="eyebrow">RECOMMENDATIONS</p>
+          <h2 id="resultsHeading">Scholarships for you</h2>
+          <p id="activeSummary" class="active-summary">Showing all 20 featured scholarships across 10 countries. Submit your profile above to filter by eligibility.</p>
+        </div>
+        <span id="resultCount" class="count">20 results</span>
+      </div>
+
+      <div id="countryChips" class="country-chips" role="group" aria-label="Quick filter by country">
+        <button type="button" class="chip active" data-country="Any">🌍 All (10)</button>
+        <button type="button" class="chip" data-country="USA">🇺🇸 USA</button>
+        <button type="button" class="chip" data-country="UK">🇬🇧 UK</button>
+        <button type="button" class="chip" data-country="Canada">🇨🇦 Canada</button>
+        <button type="button" class="chip" data-country="Germany">🇩🇪 Germany</button>
+        <button type="button" class="chip" data-country="Denmark">🇩🇰 Denmark</button>
+        <button type="button" class="chip" data-country="Finland">🇫🇮 Finland</button>
+        <button type="button" class="chip" data-country="Italy">🇮🇹 Italy</button>
+        <button type="button" class="chip" data-country="Hungary">🇭🇺 Hungary</button>
+        <button type="button" class="chip" data-country="France">🇫🇷 France</button>
+        <button type="button" class="chip" data-country="Japan">🇯🇵 Japan</button>
+      </div>
+
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search scholarship name, organization, or country...">
+        <select id="sortSelect" aria-label="Sort scholarships">
+          <option value="funding-desc">Funding Value: High to Low</option>
+          <option value="funding-asc">Funding Value: Low to High</option>
+          <option value="gpa-asc">Minimum GPA (5.0): Low to High</option>
+          <option value="cgpa-asc">Minimum CGPA (4.0): Low to High</option>
+          <option value="country-asc">Country: A to Z</option>
+        </select>
+      </div>
+
+      <div id="scholarshipList" class="scholarship-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Find Your Opportunity. All Rights Reserved.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
